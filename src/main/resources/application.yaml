@@ -1,0 +1,53 @@
+# 服务端口配置
+server:
+  port: 8080
+  servlet:
+    context-path: /api # 统一接口前缀，前端请求都要带 /api
+
+# 数据库配置
+spring:
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/demo1016?useUnicode=true&characterEncoding=utf-8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true
+    username: root
+    password: ll187903
+    # 连接池 HikariCP（springboot默认连接池，企业常用配置）
+    hikari:
+      minimum-idle: 5          # 最小空闲连接数
+      maximum-pool-size: 20    # 最大连接数
+      idle-timeout: 300000     # 空闲连接超时时间 5分钟
+      max-lifetime: 1800000    # 连接最大生命周期 30分钟
+      connection-timeout: 10000 # 获取连接超时 10秒
+  jackson:
+    default-property-inclusion: non_null
+
+# MyBatis-Plus 配置
+mybatis-plus:
+  # mapper xml文件路径
+  mapper-locations: classpath:mapper/**/*.xml
+  # 实体类别名包路径
+  type-aliases-package: com.example.demo.domain
+  configuration:
+    # 开启SQL打印日志（开发环境打开，生产关闭）
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+    # 开启驼峰命名转换：数据库user_name -> 实体 userName
+    map-underscore-to-camel-case: true
+  global-config:
+    db-config:
+      # 主键策略：自增（和mysql主键auto_increment配套）
+      id-type: auto
+      # 逻辑删除字段（企业项目必备，软删除）
+      logic-delete-field: deleted
+      logic-delete-value: 1
+      logic-not-delete-value: 0
+
+# 日志配置
+logging:
+  level:
+    root: info
+    # mapper包日志级别 debug，方便看sql（开发环境）
+    com.example.demo.mapper: debug
+
+jwt:
+  secret: abc123456789abc123456789abc123456789abc123456789abc123456789 # 密钥，长度至少32位
+  expire: 86400000 # 过期时间 1天 单位毫秒

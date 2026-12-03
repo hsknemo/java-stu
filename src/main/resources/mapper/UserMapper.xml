@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.demo.mapper.UserMapper">
+    <sql id="Base_Column_List">
+        id,name,phone
+    </sql>
+    <!--    创建用户-->
+    <insert id="addUser">
+        INSERT
+        into user
+        (name, phone, create_date, modify_date)
+        VALUES
+        (#{name}, #{phone}, #{createDate}, NOW())
+    </insert>
+    <delete id="deleteUser">
+        UPDATE
+        user
+        SET
+        exit_user = '1',
+        modify_date = NOW()
+        WHERE
+        id=#{id}
+    </delete>
+    <select id="getUserByName" resultType="com.example.demo.domain.vo.UserListVO">
+        SELECT
+            u.id AS id,
+            u.NAME AS userName,
+            u.phone,
+            u.create_date as createDate,
+            c.classes_name AS className,
+            c.classes_master AS classesMaster
+        FROM
+             USER u
+        INNER JOIN
+            classes c
+        ON
+            u.classes_id = c.id
+        WHERE
+            u.exit_user != '1'
+    </select>
+
+    <select id="getUserList2" resultType="com.example.demo.domain.User">
+        SELECT
+        id, name, phone, create_date
+        FROM
+        user
+        <where>
+            <if test="query.name != null and query.name != ''">
+                AND name LIKE CONCAT('%',#{query.name},'%')
+            </if>
+            <if test="query.phone != null and query.phone != ''">
+                AND user_phone = #{query.phone}
+            </if>
+            AND exit_user = "0"
+        </where>
+    </select>
+</mapper>
