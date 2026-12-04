@@ -17,6 +17,7 @@ import org.springframework.web.bind.annotation.*;
 
 import javax.annotation.Resource;
 import java.util.List;
+import java.util.Map;
 
 @RestController
 @RequestMapping("user")
@@ -29,10 +30,17 @@ public class UserController {
     UserService userService;
 
     @PostMapping("/login")
-    public Result login(@RequestBody LoginDTO dto) {
-        // 这里模拟校验账号密码，替换成你的数据库查询
-        if ("admin".equals(dto.getUsername()) && "123456".equals(dto.getPassword())) {
-            String token = jwtUtil.generateToken(1L, dto.getUsername());
+    public Result login(@Validated @RequestBody LoginDTO dto) {
+        Map result = userService.getUsernameAndPassword(dto);
+        if (result == null) {
+            return Result.fail(401, "账号密码错误");
+        }
+        if (result.get("username") == null) {
+            return Result.fail(401, "账号密码错误");
+        }
+
+        if (result.get("username").equals(dto.getUsername()) && result.get("password").equals(dto.getPassword())) {
+            String token = jwtUtil.generateToken(1L, result.get("username").toString());
             return Result.success(token);
         }
         return Result.fail(401, "账号密码错误");

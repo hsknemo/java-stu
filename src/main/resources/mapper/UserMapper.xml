@@ -56,4 +56,12 @@
             AND exit_user = "0"
         </where>
     </select>
+    <select id="getUsernameAndPassword" resultType="java.util.Map">
+        SELECT
+            username,
+            password
+        FROM
+            user
+        where username = #{username}
+    </select>
 </mapper>

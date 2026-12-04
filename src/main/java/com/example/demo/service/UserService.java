@@ -5,10 +5,11 @@ import com.example.demo.domain.User;
 import com.baomidou.mybatisplus.extension.service.IService;
 import com.example.demo.domain.vo.UserListVO;
 import com.example.demo.dto.user.AddUserDto;
+import com.example.demo.dto.user.LoginDTO;
 import com.example.demo.dto.user.UserPageQueryDTO;
 import com.example.demo.response.PageResult;
 
-import java.util.List;
+import java.util.Map;
 
 /**
 * @author qinkai
@@ -27,4 +28,6 @@ public interface UserService extends IService<User> {
     Integer addUser(AddUserDto user);
 
     Integer deleteUser(String id);
+
+    Map getUsernameAndPassword(LoginDTO loginDTO);
 }

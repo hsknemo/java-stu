@@ -8,6 +8,7 @@ import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.example.demo.domain.User;
 import com.example.demo.domain.vo.UserListVO;
 import com.example.demo.dto.user.AddUserDto;
+import com.example.demo.dto.user.LoginDTO;
 import com.example.demo.dto.user.UserPageQueryDTO;
 import com.example.demo.response.PageResult;
 import com.example.demo.service.UserService;
@@ -15,7 +16,9 @@ import com.example.demo.mapper.UserMapper;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
+import java.util.Collections;
 import java.util.List;
+import java.util.Map;
 
 /**
 * @author qinkai
@@ -75,6 +78,12 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements Us
     @Override
     public Integer deleteUser(String id) {
         return baseMapper.deleteUser(id);
+    }
+
+    @Override
+    public Map<String, Object> getUsernameAndPassword(LoginDTO loginDTO) {
+        Map<String, Object> result = baseMapper.getUsernameAndPassword(loginDTO);
+        return result;
     }
 
 }

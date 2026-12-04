@@ -5,9 +5,11 @@ import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.example.demo.domain.User;
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
 import com.example.demo.domain.vo.UserListVO;
+import com.example.demo.dto.user.LoginDTO;
 import com.example.demo.dto.user.UserPageQueryDTO;
 
 import java.util.List;
+import java.util.Map;
 
 /**
 * @author qinkai
@@ -30,6 +32,8 @@ public interface UserMapper extends BaseMapper<User> {
     Integer addUser(User user);
 
     Integer deleteUser(String id);
+
+    Map<String, Object> getUsernameAndPassword(LoginDTO loginDTO);
 }
 
 
