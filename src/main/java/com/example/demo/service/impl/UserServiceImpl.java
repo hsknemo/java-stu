@@ -5,6 +5,7 @@ import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.core.toolkit.Wrappers;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
+import com.example.demo.config.PasswordConfig;
 import com.example.demo.domain.User;
 import com.example.demo.domain.vo.UserListVO;
 import com.example.demo.dto.user.AddUserDto;
@@ -13,8 +14,10 @@ import com.example.demo.dto.user.UserPageQueryDTO;
 import com.example.demo.response.PageResult;
 import com.example.demo.service.UserService;
 import com.example.demo.mapper.UserMapper;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
+import javax.annotation.Resource;
 import java.time.LocalDateTime;
 import java.util.Collections;
 import java.util.List;
@@ -27,6 +30,9 @@ import java.util.Map;
 */
 @Service
 public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements UserService{
+
+    @Resource
+    private PasswordEncoder passwordEncoder;
 
     @Override
     public Page<UserListVO> getUserByName(Page page, UserPageQueryDTO queryDTO) {
@@ -84,6 +90,27 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements Us
     public Map<String, Object> getUsernameAndPassword(LoginDTO loginDTO) {
         Map<String, Object> result = baseMapper.getUsernameAndPassword(loginDTO);
         return result;
+    }
+
+    @Override
+    public Boolean saveUser(AddUserDto addUserDto) {
+        LoginDTO loginDTO = new LoginDTO();
+        loginDTO.setUsername(addUserDto.getUsername());
+        Map result = this.getUsernameAndPassword(loginDTO);
+
+        if (result == null) {
+            User u = new User();
+            u.setPhone(addUserDto.getPhone());
+            u.setName(addUserDto.getName());
+              u.setCreateDate(LocalDateTime.now());
+            u.setExitUser("0");
+            u.setUsername(addUserDto.getUsername());
+            u.setPassword(passwordEncoder.encode(addUserDto.getPassword()));
+            u.setClassesId(addUserDto.getClassesId());
+            this.save(u);
+            return true;
+        }
+        return false;
     }
 
 }

@@ -30,4 +30,6 @@ public interface UserService extends IService<User> {
     Integer deleteUser(String id);
 
     Map getUsernameAndPassword(LoginDTO loginDTO);
+
+    Boolean saveUser(AddUserDto addUserDto);
 }

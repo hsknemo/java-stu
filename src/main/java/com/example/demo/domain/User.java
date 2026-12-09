@@ -48,6 +48,15 @@ public class User {
     @TableField("exit_user")
     private String exitUser; // 用户是否存在
 
+    @TableField("username")
+    private String username;
+
+    @TableField("password")
+    private String password;
+
+    @TableField("classes_id")
+    private String classesId;
+
     @Override
     public boolean equals(Object that) {
         if (this == that) {

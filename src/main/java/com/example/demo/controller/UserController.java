@@ -29,6 +29,17 @@ public class UserController {
     @Resource
     UserService userService;
 
+    @PostMapping("/regis")
+    public Result regis(@Validated @RequestBody AddUserDto dto) {
+        Boolean bool = userService.saveUser(dto);
+        if (bool) {
+            String token = jwtUtil.generateToken(1L, dto.getUsername().toString());
+            return Result.success(token);
+        } else {
+            return Result.fail(401, "注册失败");
+        }
+    }
+
     @PostMapping("/login")
     public Result login(@Validated @RequestBody LoginDTO dto) {
         Map result = userService.getUsernameAndPassword(dto);
