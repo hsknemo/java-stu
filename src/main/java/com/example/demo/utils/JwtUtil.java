@@ -1,11 +1,13 @@
 package com.example.demo.utils;
 
+import com.example.demo.config.JwtProperties;
 import io.jsonwebtoken.*;
 import io.jsonwebtoken.security.Keys;
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
+import javax.annotation.Resource;
 import javax.crypto.SecretKey;
+import java.nio.charset.StandardCharsets;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.Map;
@@ -13,15 +15,12 @@ import java.util.Map;
 @Component
 public class JwtUtil {
 
-    @Value("${jwt.secret}")
-    private String secret;
-
-    @Value("${jwt.expire}")
-    private Long expire;
+    @Resource
+    private JwtProperties jwtProperties;
 
     // 获取密钥
     private SecretKey getSecretKey() {
-        return Keys.hmacShaKeyFor(secret.getBytes());
+        return Keys.hmacShaKeyFor(jwtProperties.getSecret().getBytes(StandardCharsets.UTF_8));
     }
 
     /**
@@ -36,7 +35,7 @@ public class JwtUtil {
         claims.put("username", username);
 
         Date now = new Date();
-        Date expireDate = new Date(now.getTime() + expire);
+        Date expireDate = new Date(now.getTime() + jwtProperties.getExpire());
 
         return Jwts.builder()
                 .setClaims(claims)

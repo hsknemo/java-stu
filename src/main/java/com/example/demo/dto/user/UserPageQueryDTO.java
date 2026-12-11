@@ -1,7 +1,10 @@
 package com.example.demo.dto.user;
 
+import lombok.Data;
+
 import javax.validation.constraints.Min;
 
+@Data
 public class UserPageQueryDTO {
     @Min(value = 1, message = "页码不能小于1")
     private Long pageNum = 1L;
@@ -13,15 +16,4 @@ public class UserPageQueryDTO {
 
     private String phone;
 
-    public String getName() {
-        return this.name;
-    }
-
-    public Long getPageNum() {
-        return this.pageNum;
-    }
-
-    public Long getPageSize() {
-        return this.pageSize;
-    }
 }

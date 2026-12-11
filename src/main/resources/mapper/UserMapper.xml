@@ -16,12 +16,12 @@
     </insert>
     <delete id="deleteUser">
         UPDATE
-        user
+            user
         SET
-        exit_user = '1',
-        modify_date = NOW()
+            exit_user = '1',
+            modify_date = NOW()
         WHERE
-        id=#{id}
+            id=#{id}
     </delete>
     <select id="getUserByName" resultType="com.example.demo.domain.vo.UserListVO">
         SELECT
